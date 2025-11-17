@@ -9,22 +9,47 @@ Dieses C# MVC-Projekt dient zur Demonstration von:
 - Identity Authentifizierung (Login & Registration)
 - Lizenzintegration (BSD 3-Clause)
 
-Ziel des Projekts ist, die Unterschiede zwischen Debug- und Release-Builds zu dokumentieren und die Authentifizierung in einem MVC-Projekt zu demonstrieren.
+Ziel des Projekts ist es, die Unterschiede zwischen Debug- und Release-Builds zu dokumentieren und die Authentifizierung in einem MVC-Projekt zu demonstrieren.
 
 ---
 
 ## Build-Konfigurationen
 
-| Build     | Ausführungszeit (ms) | Dateigröße |
-|----------|--------------------|------------|
-| Debug    | 188                | 38,1 MB    |
-| Release  | 43,6               | 38,1 MB    |
+### Debug vs Release
 
-**Analyse:**
+- **Debug:**  
+  - Wird beim Entwickeln und Testen verwendet  
+  - Enthält zusätzliche Informationen für den Debugger  
+  - Läuft langsamer, da Optimierungen deaktiviert sind  
 
-- **Debug:** Enthält zusätzliche Debug-Informationen, daher langsamer.
-- **Release:** Optimierter Code, daher schnellere Ausführung.
-- **Dateigröße:** Bei diesem Projekt nahezu identisch, da es noch relativ klein ist. Bei größeren Projekten ist Release oft kleiner.
+- **Release:**  
+  - Für die fertige Version des Programms gedacht  
+  - Optimierter Code → läuft schneller  
+  - EXE-Datei ist kleiner, da Debug-Informationen entfernt werden  
+
+---
+
+## Ausführgeschwindigkeit
+
+| Build     | Zeit (ms) |
+|----------|------------|
+| Debug    | 188        |
+| Release  | 43,63      |
+
+**Analyse:**  
+- Debug enthält zusätzliche Debug-Informationen → langsamer.  
+- Release-Build optimiert den Code → schnellere Ausführung.  
+
+---
+
+## Dateigröße
+
+| Build     | Größe    |
+|----------|----------|
+| Debug    | 38,1 MB  |
+| Release  | 38,1 MB  |
+
+**Hinweis:** Bei diesem Projekt ist die Dateigröße identisch, da das Projekt klein ist. Bei größeren Projekten wird der Release-Build oft kleiner.
 
 ---
 
@@ -32,20 +57,20 @@ Ziel des Projekts ist, die Unterschiede zwischen Debug- und Release-Builds zu do
 
 Dieses Projekt verwendet **ASP.NET Core Identity** für die Authentifizierung:
 
-- **Registrierung**: Benutzer können sich mit E-Mail und Passwort registrieren.
-- **Login**: Benutzer können sich einloggen und auf geschützte Seiten zugreifen.
-- **Database**: Standard Identity-Tabellen (`AspNetUsers`, `AspNetRoles`) werden verwendet.
+- **Registrierung:** Benutzer können sich mit E-Mail und Passwort registrieren.  
+- **Login:** Benutzer können sich einloggen und auf geschützte Seiten zugreifen.  
+- **Database:** Standard Identity-Tabellen (`AspNetUsers`, `AspNetRoles`) werden verwendet.  
 
 **Ablauf:**
 
-1. Benutzer registriert sich → Daten werden in der Datenbank gespeichert.
-2. Benutzer loggt sich ein → Authentifizierung erfolgt über Identity.
-3. Geschützte Controller verwenden `[Authorize]` Attribut.
+1. Benutzer registriert sich → Daten werden in der Datenbank gespeichert.  
+2. Benutzer loggt sich ein → Authentifizierung erfolgt über Identity.  
+3. Geschützte Controller verwenden das `[Authorize]`-Attribut.  
 
 **Screenshots (Platzhalter):**
 
-- ![Login-Seite](pfad-zu-deinem-screenshot-login.png)
-- ![Registrierung](pfad-zu-deinem-screenshot-register.png)
+- ![Login-Seite](Screenshots/Login.png)  
+- ![Registrierung](Screenshots/Register.png)  
 
 ---
 
@@ -60,8 +85,4 @@ Die BSD 3-Clause License erlaubt die freie Nutzung, Modifikation und Weitergabe,
 
 ---
 
-## Nutzung / Installation
 
-1. Projekt von GitHub klonen:
-   ```bash
-   git clone <dein-repo-url>
